@@ -9,6 +9,7 @@ let pendientes = [...equiposIniciales];
 let enProceso = false;
 
 const btnSortear = document.getElementById("btn-sortear");
+const btnNuevaRonda = document.getElementById("btn-nueva-ronda");
 const mensajeEstado = document.getElementById("mensaje-estado");
 const listaTurnos = document.getElementById("lista-turnos");
 const listaVacia = document.getElementById("lista-vacia");
@@ -50,6 +51,27 @@ btnSortear.addEventListener("click", () => {
             mensajeEstado.textContent = "Sorteo completado";
             mensajeEstado.className = "estado completado";
             btnSortear.disabled = true;
+            btnNuevaRonda.style.display = "inline-block";
         }
     }, 1000);
+});
+
+btnNuevaRonda.addEventListener("click", () => {
+    pendientes = [...equiposIniciales];
+    enProceso = false;
+
+    listaTurnos.innerHTML = "";
+    if (listaVacia) {
+        listaVacia.style.display = "block";
+    }
+
+    itemsEquipos.forEach((item) => {
+        item.classList.remove("sorteado");
+    });
+
+    mensajeEstado.textContent = "";
+    mensajeEstado.className = "estado";
+
+    btnNuevaRonda.style.display = "none";
+    btnSortear.disabled = false;
 });
