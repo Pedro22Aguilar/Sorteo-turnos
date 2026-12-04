@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.contenedor {
+    background: #ffffff;
+    max-width: 650px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #111827;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    color: #374151;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.3rem;
+}
+
+.panel-equipos ul {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.panel-equipos li {
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    padding: 0.65rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.panel-equipos li.sorteado {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+button {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.estado {
+    text-align: center;
+    font-weight: 600;
+    min-height: 1.6rem;
+    margin-bottom: 1.2rem;
+    color: #2563eb;
+}
+
+.estado.animando {
+    animation: pulsoSorteo 0.5s infinite alternate;
+    color: #d97706;
+}
+
+.estado.completado {
+    color: #059669;
+    font-size: 1.1rem;
+}
+
+@keyframes pulsoSorteo {
+    from {
+        opacity: 0.4;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+.panel-resultados {
+    min-height: 90px;
+}
+
+.vacia-aviso {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 0.92rem;
+    padding: 0.4rem 0;
+}
+
+.panel-resultados ol {
+    padding-left: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.panel-resultados li {
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 0.65rem 0.9rem;
+    border-radius: 4px;
+    font-weight: 500;
+}

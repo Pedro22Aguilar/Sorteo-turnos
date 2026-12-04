@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteo de turnos de exposición</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Sorteo de turnos de exposición</h1>
+
+        <section class="panel-equipos">
+            <h2>Equipos participantes</h2>
+            <ul id="lista-equipos">
+                <li data-equipo="Alfa-ntasmas">Alfa-ntasmas (nunca van a clases)</li>
+                <li data-equipo="Los Beta-test">Los Beta-test (siempre reprobando a prueba y error)</li>
+                <li data-equipo="Los Gamma-zombies">Los Gamma-zombies (llegan a primera hora sin alma después de desvelarse)</li>
+                <li data-equipo="Fuerza Delta-sastre">Fuerza Delta-sastre (un desastre total, pero con actitud)</li>
+            </ul>
+        </section>
+
+        <div class="controles">
+            <button id="btn-sortear" type="button">Sortear turno</button>
+        </div>
+
+        <p id="mensaje-estado" class="estado" aria-live="polite"></p>
+
+        <section class="panel-resultados">
+            <h2>Orden de exposición</h2>
+            <p id="lista-vacia" class="vacia-aviso">Lista de turnos vacía.</p>
+            <ol id="lista-turnos"></ol>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
