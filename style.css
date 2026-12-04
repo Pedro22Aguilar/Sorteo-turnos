@@ -91,6 +91,14 @@ button:disabled {
     cursor: not-allowed;
 }
 
+#btn-nueva-ronda {
+    background-color: #059669;
+}
+
+#btn-nueva-ronda:hover:not(:disabled) {
+    background-color: #047857;
+}
+
 .estado {
     text-align: center;
     font-weight: 600;
